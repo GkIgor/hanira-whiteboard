@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "dev.hanira.example",
+  "name": "Hanira Example Pack",
+  "version": "0.1.0",
+  "description": "Minimal example pack.",
+  "publisher": {
+    "name": "Hanira Contributors"
+  },
+  "license": {
+    "spdxExpression": "CC0-1.0",
+    "licenseFiles": [
+      "LICENSES/PACK.txt"
+    ],
+    "redistributionReviewed": true,
+    "attributionRequired": false
+  },
+  "provenance": {
+    "source": "Locally created example",
+    "importer": "manual",
+    "generatedAt": "2026-08-04T12:00:00Z"
+  },
+  "capabilities": [
+    "icons"
+  ],
+  "assets": [
+    {
+      "id": "infrastructure/server",
+      "name": "Server",
+      "kind": "icon",
+      "source": "assets/server.svg",
+      "mediaType": "image/svg+xml",
+      "category": "Infrastructure",
+      "tags": [
+        "server",
+        "compute",
+        "host"
+      ],
+      "aliases": [
+        "machine"
+      ],
+      "defaultSize": {
+        "width": 64,
+        "height": 64
+      },
+      "theme": {
+        "recolorable": true,
+        "supportsDarkBackground": true
+      },
+      "semantic": {
+        "entityType": "compute",
+        "provider": "generic",
+        "capabilities": [
+          "request-processing"
+        ]
+      }
+    }
+  ]
+}

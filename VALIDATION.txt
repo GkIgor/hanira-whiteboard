@@ -1,0 +1,92 @@
+OK schema: schemas/asset-pack.schema.json
+OK schema: schemas/board.schema.json
+OK schema: schemas/command-batch.schema.json
+OK example: examples/packs/example/manifest.json
+OK example: examples/boards/minimal.board.json
+OK example: examples/commands/add-cache.json
+OK markdown: code fences balanced
+OK naming: no stale Lousa namespaces
+OK board-engine: tsc -p packages/board-engine/tsconfig.json
+OK board-engine: node --experimental-strip-types --test packages/board-engine/test/*.test.ts
+OK desktop: ng build --configuration development
+OK phase-2: selection modifiers, marquee pointerup commit, and no Angular ui updates during continuous pointermove
+OK phase-3: canonical Angular shell, tool rail, inspector, status bar, overlay root, context menu and command palette
+OK phase-3: lazy Design Lab route emitted as separate Angular chunk
+OK boundary: board engine has no Angular imports and does not own contextmenu overlay flow
+OK phase-3: selection snapshot exposes inspector data without Angular reading BoardDocument
+OK phase-3: context menu delete target uses board-engine command batch and supports undo
+OK phase-3: command palette supports local search and disabled command states
+OK phase-3: document surface snapshot powers empty board/status without exposing BoardDocument to Angular
+OK phase-3: Asset Picker placeholder exists as Angular overlay only, without Asset Pack execution or loading
+OK phase-3: command palette Enter/Escape keyboard flow validated by Angular build
+OK phase-3: command palette supports initial focus, active result, ArrowUp/ArrowDown and focus restore
+OK phase-3: Design Lab covers current overlay specimens for palette and asset picker
+OK style-boundary: Angular component CSS has no local hex/rgb colors outside global tokens
+OK phase-3: application overlays use a local typed overlay state
+OK phase-3: command palette groups results by category
+OK phase-3: Text / Commands panel exists as Angular overlay placeholder without mutating the document
+OK shell-boundary: application shell avoids canonical BoardDocument/BoardEntity imports
+OK phase-3: Export dialog placeholder exists as Angular overlay without calling Tauri or filesystem
+OK phase-3: Design Lab covers current Export dialog specimen
+OK phase-3: Settings dialog placeholder exists as Angular modal with focus restore
+OK phase-3: Design Lab covers current Settings dialog specimen
+OK phase-3: docs/PHASE_3_APPLICATION_SURFACE.md records completed scope and intentional placeholders
+OK phase-3: golden flow markers are covered by application-shell-boundary test
+OK phase-3: command palette and dialogs wire a shared focus trap
+OK phase-3: closure validation passed with 9 node tests and Angular development build
+OK phase-4: Rust persistence exposes primary save/load/recent/recovery through thin Tauri commands
+OK phase-4: .hanira archive round-trip validates minimal BoardDocument and rejects unsupported schema
+OK phase-4: archive reader rejects unsafe entry names, unsupported compression, oversize archives and CRC mismatch paths
+OK phase-4: atomic save test preserves existing file when temporary write setup fails
+OK phase-4: recent files metadata is written under HANIRA_HOME/platform data dir during save/load
+OK phase-4: Angular persistence calls stay behind core/tauri typed gateways
+OK phase-4: application shell exposes Open/Save without importing Tauri APIs or BoardDocument types
+OK phase-4: Board Engine returns cloned document snapshots for persistence and load resets history as clean boundary
+OK phase-4: save marks the current command-derived document as clean without clearing undo history
+OK phase-4: docs/PHASE_4_PERSISTENCE.md records completed scope and intentional limits
+OK validation: cargo test --lib --bins in apps/desktop/src-tauri (10 Rust tests)
+WARN validation: full cargo test unit tests pass, but doctest fails because rustdoc cannot load libLLVM.so.22.1-rust-1.95.0-stable in this environment
+OK validation: pnpm exec tsc -p packages/board-engine/tsconfig.json
+OK validation: node --experimental-strip-types --test packages/board-engine/test/*.test.ts (9 Node tests)
+OK validation: pnpm exec ng build --configuration development
+OK phase-5: hierarchy helpers derive ancestors, descendants, world transforms and world frames
+OK phase-5: entity.reparent preserves world position when moved to root/free container
+OK phase-5: entity.reparent inverse restores previous parent, index and local transform
+OK phase-5: container.set-layout, container.set-collapsed, container.resize and container.apply-layout are command reducer paths
+OK phase-5: pure horizontal, vertical and grid layout proposals are deterministic by childIds order
+OK phase-5: collapsed containers hide descendants from renderable traversal and hit-test
+OK phase-5: spatial index and connector endpoints resolve nested world positions
+OK phase-5: document validation rejects parent/child mismatch and entity cycles
+OK phase-5: schemas/command-batch.schema.json includes Phase 5 container command types
+OK phase-5: docs/PHASE_5_SMART_CONTAINERS.md records completed scope and intentional limits
+OK phase-6: connector routing module supports direct routes, explicit orthogonal waypoints and deterministic orthogonal fallback
+OK phase-6: routing exposes ConnectorRouterStrategy for future A* implementation
+OK phase-6: routing obstacles exclude endpoint entities and use visible non-connector world frames
+OK phase-6: spatial bounds and hit-test use full connector route segments
+OK phase-6: renderer draws connector polylines and positions labels at route midpoint
+OK phase-6: nested anchors and collapsed endpoint proxies resolve through world frames
+OK phase-6: text measurement helper is deterministic without Canvas APIs
+OK phase-6: BoardFacade exposes TextEditRequest with screen bounds and commits via entity.set-text
+OK phase-6: Angular text overlay is temporary DOM editing surface and does not import BoardDocument/BoardEntity
+OK phase-6: docs/PHASE_6_CONNECTORS_TEXT.md records completed scope and intentional limits
+OK validation: node --experimental-strip-types --test packages/board-engine/test/*.test.ts (10 Node tests)
+OK phase-7: Rust Asset Pack pipeline validates manifest, paths, symlink escape, SVG allowlist, raster signatures and license/provenance warnings
+OK phase-7: copy install uses staging activation and link mode stores approved development roots in the linked registry
+OK phase-7: compiled assets are cached by sha256 hash under HANIRA_HOME/pack-cache/compiled
+OK phase-7: Angular asset picker uses typed gateways/services and does not render raw SVG or call Tauri directly
+OK phase-8: asset insertion uses asset.upsert-snapshot plus entity.create command batch with undo regression coverage
+OK phase-8: snapshots carry source pack metadata, provenance hashes and compiled fallback payload
+OK phase-8: THIRD_PARTY_NOTICES.txt generation is deterministic and export commands are Rust-owned
+OK phase-8: SVG export writes a local file and escapes text; PNG export returns an explicit MVP placeholder warning
+OK phase-9: Rust DSL tokenizer/parser reports stable diagnostics with source spans
+OK phase-9: documented container/service/database/cache/connector DSL projects to deterministic BoardCommandBatch JSON
+OK phase-9: deterministic DSL printer returns normalized review text
+OK phase-9: Angular Text / Commands panel uses typed DSL gateway/service and applies batches through Board Engine reducer
+OK phase-9: reducer regression validates DSL-projected structural batch application
+OK phase-10: canvas host exposes accessible label, help text and polite live status
+OK phase-10: global shortcuts cover save, undo, redo and delete selection without per-frame Angular updates
+OK phase-10: reduced-motion and focus-visible coverage added for shell controls and canvas host
+OK phase-10: pnpm audit:security passes typed gateway, raw DOM/SVG, Rust unwrap/expect and Tauri capability checks
+OK phase-10: pnpm benchmark:board-engine recorded 1000-entity spatial/routing metrics
+OK phase-10: pnpm metrics:bundle recorded initialBytes=1593025 and totalBytes=1619401
+OK phase-10: docs/PHASE_10_HARDENING.md records completed scope and deferred release-pipeline items

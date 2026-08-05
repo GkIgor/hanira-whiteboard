@@ -1,0 +1,688 @@
+<main class="hanira-shell" (click)="contextMenu() ? closeOverlays() : null">
+  <header class="top-bar" aria-label="Application bar">
+    <div class="top-bar__cluster top-bar__cluster--file">
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Application menu"
+        title="Application menu"
+      >
+        H
+      </button>
+      <div class="file-chip">
+        <span class="file-chip__name">untitled.hanira</span>
+        <span class="file-chip__state">{{ persistenceStatusLabel() }}</span>
+      </div>
+    </div>
+
+    <div class="top-bar__cluster" aria-label="File">
+      <button
+        type="button"
+        class="control-button"
+        [disabled]="persistenceState().status === 'loading'"
+        (click)="loadPrimaryDocument()"
+      >
+        Open
+      </button>
+      <button
+        type="button"
+        class="control-button"
+        [disabled]="persistenceState().status === 'saving'"
+        (click)="savePrimaryDocument()"
+      >
+        Save
+      </button>
+    </div>
+
+    <div class="top-bar__cluster" aria-label="History">
+      <button
+        type="button"
+        class="icon-button"
+        [disabled]="!boardState().canUndo"
+        (click)="undo()"
+        aria-label="Undo"
+        title="Undo"
+      >
+        U
+      </button>
+      <button
+        type="button"
+        class="icon-button"
+        [disabled]="!boardState().canRedo"
+        (click)="redo()"
+        aria-label="Redo"
+        title="Redo"
+      >
+        R
+      </button>
+    </div>
+
+    <div class="top-bar__cluster top-bar__cluster--view" aria-label="View">
+      <button type="button" class="control-button" (click)="openAssetPicker()">
+        Assets
+      </button>
+      <button type="button" class="control-button" (click)="openExportDialog()">
+        Export
+      </button>
+      <button
+        type="button"
+        class="control-button"
+        (click)="openSettingsDialog()"
+      >
+        Settings
+      </button>
+      <button
+        type="button"
+        class="control-button"
+        [disabled]="selectionCount() === 0"
+        (click)="fitSelection()"
+      >
+        Fit
+      </button>
+      <button type="button" class="control-button" (click)="resetView()">
+        Reset
+      </button>
+      <span class="metric">{{ zoomPercentage() }}</span>
+    </div>
+  </header>
+
+  <section class="workspace" aria-label="Workspace">
+    <nav class="tool-rail" aria-label="Tools">
+      <button
+        type="button"
+        class="tool-button tool-button--active"
+        aria-label="Select tool"
+        title="Select tool"
+      >
+        V
+      </button>
+      <button
+        type="button"
+        class="tool-button"
+        (click)="addNote()"
+        aria-label="Add note"
+        title="Add note"
+      >
+        T
+      </button>
+      <button
+        type="button"
+        class="tool-button"
+        (click)="openAssetPicker()"
+        aria-label="Open asset picker"
+        title="Open asset picker"
+      >
+        A
+      </button>
+      <button
+        type="button"
+        class="tool-button"
+        (click)="openTextCommands()"
+        aria-label="Open Text and Commands"
+        title="Open Text and Commands"
+      >
+        C
+      </button>
+      <button
+        type="button"
+        class="tool-button"
+        [disabled]="selectionCount() === 0"
+        (click)="deleteSelection()"
+        aria-label="Delete selection"
+        title="Delete selection"
+      >
+        D
+      </button>
+      <div class="tool-rail__divider" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="tool-button"
+        (click)="toggleCommandPalette()"
+        aria-label="Command palette"
+        title="Command palette"
+      >
+        K
+      </button>
+    </nav>
+
+    <section class="board-host" aria-label="Board">
+      <app-board-canvas-host
+        (contextMenuRequested)="openContextMenu($event)"
+        (textEditRequested)="openTextEdit($event)"
+      />
+      @if (documentSurface().isEmpty) {
+        <section class="board-empty-state" aria-label="Empty board">
+          <strong>Start drawing</strong>
+          <div class="board-empty-state__actions">
+            <button
+              type="button"
+              class="control-button"
+              (click)="openAssetPicker()"
+            >
+              Open assets
+            </button>
+            <button
+              type="button"
+              class="control-button"
+              (click)="toggleCommandPalette()"
+            >
+              Commands
+            </button>
+          </div>
+        </section>
+      }
+    </section>
+
+    <aside class="inspector" aria-label="Inspector">
+      <header class="inspector__header">
+        <span class="panel-kicker">Inspector</span>
+        <strong>{{ selectionSummary() }}</strong>
+      </header>
+
+      @if (selectionCount() === 0) {
+        <section class="empty-state" aria-label="Empty selection">
+          <strong>Ready</strong>
+          <p>Canvas actions are available. Selection details appear here.</p>
+          <button
+            type="button"
+            class="control-button control-button--wide"
+            (click)="toggleCommandPalette()"
+          >
+            Open palette
+          </button>
+        </section>
+      } @else {
+        <section class="property-section">
+          <button type="button" class="section-heading">
+            Transform
+            <span>Live</span>
+          </button>
+          <div class="property-row">
+            <span>{{
+              selectionSnapshot().kind === "single" ? "Type" : "Types"
+            }}</span>
+            <output class="mono-value">{{ selectionTypeLabel() }}</output>
+          </div>
+          <div class="property-row">
+            <span>X</span>
+            <output class="mono-value">{{ selectionXLabel() }}</output>
+          </div>
+          <div class="property-row">
+            <span>Y</span>
+            <output class="mono-value">{{ selectionYLabel() }}</output>
+          </div>
+          <div class="property-row">
+            <span>Locked</span>
+            <output class="mono-value">{{
+              selectionSnapshot().lockedCount
+            }}</output>
+          </div>
+        </section>
+
+        <section class="property-section">
+          <button type="button" class="section-heading">
+            Metadata
+            <span>{{ selectionCount() }}</span>
+          </button>
+          <div class="property-row property-row--stacked">
+            <span>IDs</span>
+            <output class="mono-value">{{ selectionIdsLabel() }}</output>
+          </div>
+        </section>
+      }
+    </aside>
+  </section>
+
+  <footer class="status-bar" aria-label="Status">
+    <span>{{ shellLabel() }}</span>
+    <span>{{ documentSurface().pageName }}</span>
+    <span>{{ documentSurface().entityCount }} entities</span>
+    <span>Tool {{ boardState().activeTool }}</span>
+    <span>{{ selectionCount() }} selected</span>
+    <span>{{ zoomPercentage() }}</span>
+    <span>Snap on</span>
+    <span>{{
+      boardState().dirty ? "Unsaved changes" : persistenceStatusLabel()
+    }}</span>
+  </footer>
+
+  <section
+    class="overlay-root"
+    aria-label="Overlays"
+    (click)="$event.stopPropagation()"
+  >
+    @if (textEditDraft(); as textEdit) {
+      <section
+        class="text-entity-editor"
+        [style.left.px]="textEdit.request.screenBounds.x"
+        [style.top.px]="textEdit.request.screenBounds.y"
+        [style.width.px]="textEdit.request.screenBounds.width"
+        [style.min-height.px]="textEdit.request.screenBounds.height"
+        role="dialog"
+        aria-modal="false"
+        aria-label="Edit text entity"
+      >
+        <textarea
+          #textEntityEditor
+          class="text-entity-editor__field"
+          [value]="textEdit.draft"
+          aria-label="Text entity content"
+          aria-describedby="text-entity-editor-help"
+          (input)="handleTextEditInput($event)"
+          (keydown)="handleTextEditKeydown($event)"
+        ></textarea>
+        <footer class="text-entity-editor__footer">
+          <span id="text-entity-editor-help">Ctrl Enter to commit</span>
+          <button
+            type="button"
+            class="control-button"
+            (click)="cancelTextEdit()"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="control-button"
+            (click)="confirmTextEdit()"
+          >
+            Apply
+          </button>
+        </footer>
+      </section>
+    }
+
+    @if (contextMenu(); as menu) {
+      <div
+        class="context-menu"
+        [style.left.px]="menu.screenPosition.x"
+        [style.top.px]="menu.screenPosition.y"
+        role="menu"
+        aria-label="Context menu"
+      >
+        <div class="context-menu__target">{{ contextTargetLabel(menu) }}</div>
+        @for (action of menu.actions; track action) {
+          <button
+            type="button"
+            class="menu-row"
+            [class.menu-row--danger]="action === 'delete-target'"
+            role="menuitem"
+            (click)="runContextAction(action)"
+          >
+            <span>{{ contextActionLabel(action) }}</span>
+            <kbd>{{ action === "add-note" ? "T" : "" }}</kbd>
+          </button>
+        }
+      </div>
+    }
+
+    @if (commandPaletteOpen()) {
+      <div class="palette-backdrop" (click)="closeOverlays()"></div>
+      <section
+        class="command-palette"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        (keydown)="trapOverlayFocus($event)"
+      >
+        <header class="command-palette__header">
+          <span>Command palette</span>
+          <kbd>Esc</kbd>
+        </header>
+        <input
+          #paletteInput
+          class="palette-input"
+          type="search"
+          [value]="paletteQuery()"
+          placeholder="Search commands"
+          aria-label="Search commands"
+          (input)="handlePaletteInput($event)"
+          (keydown)="handlePaletteKeydown($event)"
+          (keydown.enter)="runFirstPaletteAction()"
+        />
+        <div
+          class="palette-results"
+          role="listbox"
+          aria-label="Command results"
+        >
+          @for (group of groupedPaletteActions(); track group.category) {
+            <section class="palette-group" [attr.aria-label]="group.category">
+              <h2>{{ group.category }}</h2>
+              @for (action of group.actions; track action.id) {
+                <button
+                  type="button"
+                  class="palette-row"
+                  role="option"
+                  [attr.aria-selected]="isPaletteActionActiveById(action.id)"
+                  [class.palette-row--active]="
+                    isPaletteActionActiveById(action.id)
+                  "
+                  [disabled]="action.disabled"
+                  (mouseenter)="setActivePaletteAction(action.id)"
+                  (click)="runPaletteAction(action)"
+                >
+                  <span>
+                    <strong>{{ action.label }}</strong>
+                    <small>{{ action.hint }}</small>
+                  </span>
+                  <em>{{ action.category }}</em>
+                </button>
+              }
+            </section>
+          } @empty {
+            <p class="palette-empty">No commands match.</p>
+          }
+        </div>
+      </section>
+    }
+
+    @if (assetPickerOpen()) {
+      <div class="dialog-backdrop" (click)="closeOverlays()"></div>
+      <section
+        class="asset-picker"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Asset picker"
+        (keydown)="trapOverlayFocus($event)"
+      >
+        <header class="asset-picker__header">
+          <strong>Assets</strong>
+          <button
+            type="button"
+            class="icon-button"
+            (click)="closeOverlays()"
+            aria-label="Close assets"
+          >
+            X
+          </button>
+        </header>
+        <input
+          #assetSearchInput
+          class="palette-input"
+          type="search"
+          placeholder="Search assets, tags, providers"
+          aria-label="Search assets"
+          aria-describedby="asset-picker-status"
+          [value]="assetBrowserState().query"
+          (input)="handleAssetSearchInput($event)"
+        />
+        <div class="asset-picker__body">
+          <nav class="asset-picker__categories" aria-label="Asset categories">
+            <button type="button" class="menu-row" (click)="searchAssets('')">All</button>
+            <button type="button" class="menu-row" (click)="searchAssets('compute')">Compute</button>
+            <button type="button" class="menu-row" (click)="searchAssets('database')">Database</button>
+            <button type="button" class="menu-row" (click)="searchAssets('server')">Infrastructure</button>
+          </nav>
+          <section class="asset-picker__results" aria-label="Asset results">
+            <h2>Local registry</h2>
+            <div class="asset-grid">
+              @for (asset of assetBrowserState().results; track asset.packId + ':' + asset.assetId) {
+                <button
+                  type="button"
+                  class="asset-tile"
+                  (click)="insertAsset(asset)"
+                  [title]="asset.packId + ':' + asset.assetId"
+                >
+                  <strong>{{ asset.name }}</strong>
+                  <small>{{ asset.trustState }} · {{ asset.mediaType }}</small>
+                </button>
+              } @empty {
+                <p class="palette-empty">{{ assetBrowserState().message }}</p>
+              }
+            </div>
+          </section>
+        </div>
+        <footer class="asset-picker__footer">
+          <span id="asset-picker-status">{{ assetBrowserState().message }} · {{ assetResultCount() }} results</span>
+          <button
+            type="button"
+            class="control-button"
+            (click)="installExampleAssetPack()"
+            [disabled]="assetBrowserState().status === 'loading'"
+          >
+            Install example
+          </button>
+        </footer>
+      </section>
+    }
+
+    @if (textCommandsOpen()) {
+      <div class="dialog-backdrop" (click)="closeOverlays()"></div>
+      <section
+        class="text-command-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Text and commands"
+        (keydown)="trapOverlayFocus($event)"
+      >
+        <header class="asset-picker__header">
+          <strong>Text / Commands</strong>
+          <button
+            type="button"
+            class="icon-button"
+            (click)="closeOverlays()"
+            aria-label="Close Text and Commands"
+          >
+            X
+          </button>
+        </header>
+        <textarea
+          #textCommandsEditor
+          class="text-command-editor"
+          aria-label="Command text draft"
+          aria-describedby="dsl-workbench-status"
+          spellcheck="false"
+        >
+container backend "Backend" {
+  service api "API"
+  database postgres "PostgreSQL"
+  api -> postgres
+}</textarea
+        >
+        <footer class="asset-picker__footer">
+          <span id="dsl-workbench-status">{{ dslWorkbenchState().message }}</span>
+          <div class="footer-actions">
+            <button
+              type="button"
+              class="control-button"
+              (click)="previewTextCommands()"
+              [disabled]="dslWorkbenchState().status === 'compiling'"
+            >
+              Preview
+            </button>
+            <button
+              type="button"
+              class="control-button"
+              (click)="applyTextCommands()"
+              [disabled]="dslWorkbenchState().status === 'compiling'"
+            >
+              Apply
+            </button>
+          </div>
+        </footer>
+        @if (dslWorkbenchState().response; as dslResponse) {
+          <section class="dsl-preview" aria-label="DSL diagnostics and preview">
+            <strong>{{ dslResponse.ok ? "Command preview" : "Diagnostics" }}</strong>
+            @for (diagnostic of dslResponse.diagnostics; track diagnostic.code + diagnostic.span.start) {
+              <p class="dsl-preview__diagnostic">
+                {{ diagnostic.severity }} {{ diagnostic.code }} at
+                {{ diagnostic.span.line }}:{{ diagnostic.span.column }} -
+                {{ diagnostic.message }}
+              </p>
+            }
+            @if (dslResponse.batch) {
+              <p class="mono-value">
+                {{ dslResponse.batch.commands.length }} commands · base
+                revision {{ dslResponse.batch.baseRevision }}
+              </p>
+            }
+          </section>
+        }
+      </section>
+    }
+
+    @if (exportDialogOpen()) {
+      <div class="dialog-backdrop" (click)="closeOverlays()"></div>
+      <section
+        class="export-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Export"
+        (keydown)="trapOverlayFocus($event)"
+      >
+        <header class="asset-picker__header">
+          <strong>Export</strong>
+          <button
+            type="button"
+            class="icon-button"
+            (click)="closeOverlays()"
+            aria-label="Close export"
+          >
+            X
+          </button>
+        </header>
+        <section class="export-dialog__body">
+          <label class="form-row">
+            <span>Format</span>
+            <select
+              #exportFormatSelect
+              class="field-control"
+              aria-label="Export format"
+            >
+              <option>SVG</option>
+              <option>PNG</option>
+            </select>
+          </label>
+          <fieldset class="form-row form-row--fieldset">
+            <legend>Scope</legend>
+            <label
+              ><input type="radio" name="export-scope" checked /> Board</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="export-scope"
+                [disabled]="selectionCount() === 0"
+              />
+              Selection</label
+            >
+          </fieldset>
+          <label class="form-row">
+            <span>Background</span>
+            <span class="inline-control"
+              ><input type="checkbox" checked /> Include document
+              background</span
+            >
+          </label>
+          <label class="form-row">
+            <span>Scale</span>
+            <select class="field-control" aria-label="Export scale">
+              <option>1x</option>
+              <option>2x</option>
+            </select>
+          </label>
+          <label class="form-row form-row--stacked">
+            <span>Path</span>
+            <input
+              class="field-control"
+              type="text"
+              value="~/Documents/untitled.svg"
+              readonly
+            />
+          </label>
+        </section>
+        <footer class="asset-picker__footer">
+          <span>Exports are written under Hanira local data exports.</span>
+          <div class="footer-actions">
+            <button
+              type="button"
+              class="control-button"
+              (click)="closeOverlays()"
+            >
+              Cancel
+            </button>
+            <button type="button" class="control-button" (click)="exportBoard()">
+              Export
+            </button>
+          </div>
+        </footer>
+      </section>
+    }
+
+    @if (settingsDialogOpen()) {
+      <div class="dialog-backdrop" (click)="closeOverlays()"></div>
+      <section
+        class="settings-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Settings"
+        (keydown)="trapOverlayFocus($event)"
+      >
+        <header class="asset-picker__header">
+          <strong>Settings</strong>
+          <button
+            type="button"
+            class="icon-button"
+            (click)="closeOverlays()"
+            aria-label="Close settings"
+          >
+            X
+          </button>
+        </header>
+        <section class="export-dialog__body">
+          <label class="form-row">
+            <span>Theme</span>
+            <select
+              #settingsThemeSelect
+              class="field-control"
+              aria-label="Theme"
+            >
+              <option>Dark workstation</option>
+            </select>
+          </label>
+          <label class="form-row">
+            <span>Density</span>
+            <select class="field-control" aria-label="Density">
+              <option>Compact</option>
+            </select>
+          </label>
+          <label class="form-row">
+            <span>Grid</span>
+            <span class="inline-control"
+              ><input type="checkbox" checked /> Snap enabled</span
+            >
+          </label>
+          <label class="form-row">
+            <span>Telemetry</span>
+            <span class="inline-control"
+              ><input type="checkbox" disabled /> Local dev only</span
+            >
+          </label>
+        </section>
+        <footer class="asset-picker__footer">
+          <span>Preferences persistence begins with local settings</span>
+          <div class="footer-actions">
+            <button
+              type="button"
+              class="control-button"
+              (click)="closeOverlays()"
+            >
+              Close
+            </button>
+            <button type="button" class="control-button" disabled>Apply</button>
+          </div>
+        </footer>
+      </section>
+    }
+  </section>
+
+  <section
+    class="route-overlay"
+    [class.route-overlay--active]="routeActive()"
+    aria-label="Route outlet"
+  >
+    <router-outlet
+      (activate)="setRouteActive(true)"
+      (deactivate)="setRouteActive(false)"
+    />
+  </section>
+</main>

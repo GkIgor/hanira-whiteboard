@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hanira.dev/command-batch.schema.json",
+  "title": "Hanira Command Batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "id",
+    "documentId",
+    "baseRevision",
+    "dryRun",
+    "commands"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "dryRun": {
+      "type": "boolean"
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "payload"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "entity.create",
+              "entity.move",
+              "entity.delete",
+              "entity.reparent",
+              "entity.set-text",
+              "container.set-layout",
+              "container.set-collapsed",
+              "container.resize",
+              "container.apply-layout",
+              "asset.upsert-snapshot",
+              "asset.remove-snapshot"
+            ]
+          },
+          "payload": {
+            "type": "object"
+          },
+          "preconditions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "entityExists": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "entityDoesNotExist": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "entityType": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": ["shape", "text", "asset", "container", "connector"]
+                }
+              },
+              "parentIs": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "enum": ["user", "ui", "dsl", "ai", "importer", "system"]
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": ["user", "ui", "dsl", "ai", "importer", "system"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    }
+  }
+}

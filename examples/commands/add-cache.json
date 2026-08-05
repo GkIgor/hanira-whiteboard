@@ -1,0 +1,43 @@
+{
+  "protocolVersion": 1,
+  "id": "batch-add-cache",
+  "documentId": "board-example",
+  "baseRevision": 1,
+  "idempotencyKey": "example-add-cache-v1",
+  "dryRun": true,
+  "metadata": {
+    "source": "ai",
+    "description": "Add Redis cache"
+  },
+  "commands": [
+    {
+      "id": "cmd-create-redis",
+      "type": "entity.create",
+      "payload": {
+        "entity": {
+          "id": "redis",
+          "type": "shape",
+          "shape": "rectangle",
+          "pageId": "page-main",
+          "parentId": "production",
+          "name": "Redis"
+        }
+      },
+      "preconditions": {
+        "entityExists": [
+          "production"
+        ],
+        "entityDoesNotExist": [
+          "redis"
+        ],
+        "entityType": {
+          "production": "container"
+        }
+      },
+      "metadata": {
+        "source": "ai",
+        "timestamp": "2026-08-04T12:00:00Z"
+      }
+    }
+  ]
+}

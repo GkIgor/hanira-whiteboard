@@ -1,0 +1,11 @@
+.agents/
+.codex/
+node_modules/
+
+apps/desktop/dist/
+apps/desktop/.angular/
+apps/desktop/src-tauri/target/
+
+.DS_Store
+*.log
+*.tmp

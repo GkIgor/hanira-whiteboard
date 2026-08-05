@@ -1,0 +1,17 @@
+{
+  "name": "hanira-workspace",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "scripts": {
+    "dev": "pnpm --dir apps/desktop tauri dev",
+    "start": "pnpm --dir apps/desktop start",
+    "build": "pnpm --dir apps/desktop build",
+    "test:board-engine": "pnpm --dir packages/board-engine test",
+    "typecheck:board-engine": "pnpm --dir packages/board-engine typecheck",
+    "desktop:dev": "pnpm --dir apps/desktop tauri dev",
+    "desktop:build": "pnpm --dir apps/desktop tauri build",
+    "benchmark:board-engine": "node --experimental-strip-types tools/benchmark-board-engine.mjs",
+    "metrics:bundle": "node tools/bundle-metrics.mjs",
+    "audit:security": "node tools/security-audit.mjs"
+  }
+}

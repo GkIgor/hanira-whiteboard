@@ -1,0 +1,135 @@
+<main class="design-lab">
+  <header class="design-lab__header">
+    <span class="kicker">Design Lab</span>
+    <h1>Hanira application primitives</h1>
+  </header>
+
+  <section class="lab-grid" aria-label="Foundations">
+    <article class="lab-panel">
+      <h2>Surfaces</h2>
+      <div class="swatch-row">
+        <span class="swatch swatch--panel"></span>
+        <span>Panel</span>
+      </div>
+      <div class="swatch-row">
+        <span class="swatch swatch--control"></span>
+        <span>Control</span>
+      </div>
+      <div class="swatch-row">
+        <span class="swatch swatch--elevated"></span>
+        <span>Elevated</span>
+      </div>
+    </article>
+
+    <article class="lab-panel">
+      <h2>Controls</h2>
+      <button type="button" class="control-button">Default</button>
+      <button type="button" class="control-button control-button--selected">Selected</button>
+      <button type="button" class="control-button" disabled>Disabled</button>
+    </article>
+
+    <article class="lab-panel">
+      <h2>Menu row</h2>
+      <button type="button" class="menu-row">
+        <span>Add note</span>
+        <kbd>T</kbd>
+      </button>
+      <button type="button" class="menu-row">
+        <span>Reset view</span>
+        <kbd>0</kbd>
+      </button>
+    </article>
+
+    <article class="lab-panel lab-panel--wide">
+      <h2>Command palette</h2>
+      <div class="palette-specimen">
+        <input class="field-specimen" type="search" value="asset" aria-label="Command search specimen" />
+        <button type="button" class="palette-row palette-row--active">
+          <span>
+            <strong>Open asset picker</strong>
+            <small>Browse local declarative assets for insertion</small>
+          </span>
+          <em>Assets</em>
+        </button>
+        <button type="button" class="palette-row" disabled>
+          <span>
+            <strong>Fit selection</strong>
+            <small>Center the camera on the current selection</small>
+          </span>
+          <em>View</em>
+        </button>
+      </div>
+    </article>
+
+    <article class="lab-panel lab-panel--wide">
+      <h2>Asset picker</h2>
+      <div class="asset-picker-specimen">
+        <nav class="asset-picker-specimen__nav">
+          <button type="button" class="menu-row">Compute</button>
+          <button type="button" class="menu-row">Database</button>
+        </nav>
+        <div class="asset-grid">
+          <button type="button" class="asset-tile">server</button>
+          <button type="button" class="asset-tile">postgres</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="lab-panel lab-panel--wide">
+      <h2>Text / Commands</h2>
+      <div class="text-command-specimen">
+        <textarea class="text-command-editor" aria-label="Command text specimen" spellcheck="false">container backend "Backend" {
+  service api "API"
+  database postgres "PostgreSQL"
+  api -> postgres
+}</textarea>
+        <footer class="specimen-footer">
+          <span>Draft · preview unavailable</span>
+          <button type="button" class="control-button" disabled>Apply</button>
+        </footer>
+      </div>
+    </article>
+
+    <article class="lab-panel lab-panel--wide">
+      <h2>Export dialog</h2>
+      <div class="export-specimen">
+        <label class="form-row">
+          <span>Format</span>
+          <select class="field-control" aria-label="Export format specimen">
+            <option>SVG</option>
+          </select>
+        </label>
+        <label class="form-row">
+          <span>Scale</span>
+          <select class="field-control" aria-label="Export scale specimen">
+            <option>1x</option>
+          </select>
+        </label>
+        <footer class="specimen-footer">
+          <span>Phase 8 backend</span>
+          <button type="button" class="control-button" disabled>Export</button>
+        </footer>
+      </div>
+    </article>
+
+    <article class="lab-panel lab-panel--wide">
+      <h2>Settings dialog</h2>
+      <div class="export-specimen">
+        <label class="form-row">
+          <span>Theme</span>
+          <select class="field-control" aria-label="Theme specimen">
+            <option>Dark workstation</option>
+          </select>
+        </label>
+        <label class="form-row">
+          <span>Grid</span>
+          <span class="inline-control"><input type="checkbox" checked /> Snap enabled</span>
+        </label>
+        <footer class="specimen-footer">
+          <span>Local preferences placeholder</span>
+          <button type="button" class="control-button" disabled>Apply</button>
+        </footer>
+      </div>
+    </article>
+  </section>
+</main>

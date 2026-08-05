@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "board-example",
+  "title": "Minimal Architecture",
+  "revision": 1,
+  "createdAt": "2026-08-04T12:00:00Z",
+  "updatedAt": "2026-08-04T12:00:00Z",
+  "pages": [
+    {
+      "id": "page-main",
+      "name": "Architecture",
+      "rootEntityIds": [
+        "production",
+        "api-to-db"
+      ],
+      "background": {
+        "type": "solid",
+        "color": "#0f172a"
+      }
+    }
+  ],
+  "entities": {
+    "production": {
+      "id": "production",
+      "type": "container",
+      "pageId": "page-main",
+      "parentId": null,
+      "name": "Production",
+      "transform": {
+        "x": 100,
+        "y": 100,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "size": {
+        "width": 600,
+        "height": 360
+      },
+      "visible": true,
+      "locked": false,
+      "childIds": [
+        "api",
+        "postgres"
+      ],
+      "layout": {
+        "mode": "horizontal",
+        "gap": 48,
+        "alignment": "center",
+        "padding": {
+          "top": 64,
+          "right": 32,
+          "bottom": 32,
+          "left": 32
+        }
+      },
+      "collapsed": false
+    },
+    "api": {
+      "id": "api",
+      "type": "shape",
+      "shape": "rectangle",
+      "pageId": "page-main",
+      "parentId": "production",
+      "name": "API",
+      "transform": {
+        "x": 32,
+        "y": 120,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "size": {
+        "width": 180,
+        "height": 80
+      },
+      "visible": true,
+      "locked": false,
+      "style": {
+        "fill": "#1e293b",
+        "stroke": "#94a3b8"
+      }
+    },
+    "postgres": {
+      "id": "postgres",
+      "type": "shape",
+      "shape": "ellipse",
+      "pageId": "page-main",
+      "parentId": "production",
+      "name": "PostgreSQL",
+      "transform": {
+        "x": 300,
+        "y": 120,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "size": {
+        "width": 180,
+        "height": 80
+      },
+      "visible": true,
+      "locked": false
+    },
+    "api-to-db": {
+      "id": "api-to-db",
+      "type": "connector",
+      "pageId": "page-main",
+      "parentId": null,
+      "name": "API to DB",
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "size": {
+        "width": 0,
+        "height": 0
+      },
+      "visible": true,
+      "locked": false,
+      "from": {
+        "kind": "entity",
+        "entityId": "api",
+        "anchor": "right"
+      },
+      "to": {
+        "kind": "entity",
+        "entityId": "postgres",
+        "anchor": "left"
+      },
+      "routing": {
+        "mode": "orthogonal",
+        "waypoints": []
+      },
+      "label": "SQL"
+    }
+  },
+  "assets": {},
+  "styles": {},
+  "extensions": {}
+}

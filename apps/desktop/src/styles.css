@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  --h-color-background-app: #0e1114;
+  --h-color-canvas-workspace: #0b0f12;
+  --h-color-surface-panel: #14181c;
+  --h-color-surface-control: #1a1f24;
+  --h-color-surface-elevated: #20262c;
+  --h-color-surface-hover: #252c33;
+  --h-color-border-subtle: #2b333b;
+  --h-color-border-strong: #3d494b;
+  --h-color-text-primary: #eef2f5;
+  --h-color-text-secondary: #b6c0c8;
+  --h-color-text-muted: #94a0aa;
+  --h-color-action-primary: #5cc8d7;
+  --h-color-action-primary-hover: #7ae4f4;
+  --h-color-action-primary-pressed: #46aebe;
+  --h-color-path-preview: #e6b75a;
+  --h-color-status-success: #65c18c;
+  --h-color-status-error: #e56b6f;
+  --h-space-0: 0;
+  --h-space-1: 4px;
+  --h-space-2: 8px;
+  --h-space-3: 12px;
+  --h-space-4: 16px;
+  --h-space-5: 20px;
+  --h-space-6: 24px;
+  --h-space-8: 32px;
+  --h-space-10: 40px;
+  --h-space-12: 48px;
+  --h-radius-control: 3px;
+  --h-radius-panel: 5px;
+  --h-radius-dialog: 8px;
+  --h-radius-pill: 9999px;
+  --h-size-top-bar: 40px;
+  --h-size-tool-rail: 48px;
+  --h-size-inspector: 304px;
+  --h-size-status-bar: 24px;
+  --h-size-control-compact: 28px;
+  --h-size-control-standard: 32px;
+  --h-font-ui: Geist, Inter, system-ui, sans-serif;
+  --h-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --h-motion-fast: 80ms;
+  --h-motion-standard: 140ms;
+  --h-motion-enter: 160ms;
+  --h-shadow-overlay: 0 4px 12px rgb(0 0 0 / 40%);
+  --h-focus-ring: 0 0 0 2px color-mix(in srgb, var(--h-color-action-primary) 42%, transparent);
+  font-family:
+    var(--h-font-ui);
+  background: var(--h-color-background-app);
+  color: var(--h-color-text-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--h-color-action-primary);
+  box-shadow: var(--h-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

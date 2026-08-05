@@ -1,0 +1,20 @@
+<section class="board-stage" #viewportHost>
+  <canvas
+    #canvasHost
+    class="board-canvas"
+    tabindex="0"
+    role="application"
+    [attr.aria-label]="canvasAccessibleLabel()"
+    aria-describedby="board-canvas-help board-canvas-status"
+    (contextmenu)="requestContextMenu($event)"
+    (dblclick)="requestTextEdit($event)"
+    (keydown)="handleCanvasKeydown($event)"
+  ></canvas>
+  <p id="board-canvas-help" class="sr-only">
+    Canvas controls: Delete removes the current selection, F fits selection, 0
+    resets the view, double click edits text, context menu opens actions.
+  </p>
+  <p id="board-canvas-status" class="sr-only" aria-live="polite">
+    {{ canvasStatus() }}
+  </p>
+</section>

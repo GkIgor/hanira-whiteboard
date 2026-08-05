@@ -1,0 +1,8 @@
+container production "Production" layout horizontal {
+  service api "API"
+  database postgres "PostgreSQL"
+  cache redis "Redis"
+
+  api -> postgres label "SQL"
+  api -> redis label "Cache"
+}
